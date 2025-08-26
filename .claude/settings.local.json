@@ -1,0 +1,6 @@
+{
+  "enabledMcpjsonServers": [
+    "django_mcp"
+  ],
+  "enableAllProjectMcpServers": true
+}
