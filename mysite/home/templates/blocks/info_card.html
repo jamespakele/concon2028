@@ -32,7 +32,7 @@
         {% if value.link_text and value.link_url %}
             <a href="{{ value.link_url }}" class="info-card-link" aria-label="{{ value.link_text }} for {{ value.title }}">{{ value.link_text }}</a>
         {% else %}
-            <a href="#faq" class="info-card-link" aria-label="Learn more about {% if forloop.counter == 1 %}the 2028 ballot{% elif forloop.counter == 2 %}Constitutional Conventions{% elif forloop.counter == 3 %}1978 ConCon history{% elif forloop.counter == 4 %}the ConCon timeline{% endif %}">Learn More</a>
+            <a href="{% if forloop.counter == 2 %}/what-is-concon/{% else %}#faq{% endif %}" class="info-card-link" aria-label="Learn more about {% if forloop.counter == 1 %}the 2028 ballot{% elif forloop.counter == 2 %}Constitutional Conventions{% elif forloop.counter == 3 %}1978 ConCon history{% elif forloop.counter == 4 %}the ConCon timeline{% endif %}">Learn More</a>
         {% endif %}
     </div>
 </div>

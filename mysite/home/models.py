@@ -190,3 +190,218 @@ class HomePage(Page):
     class Meta:
         verbose_name = "ConCon Homepage"
         verbose_name_plural = "ConCon Homepages"
+
+
+class ProcessStepBlock(blocks.StructBlock):
+    """Individual step in the Constitutional Convention process."""
+    step_number = blocks.IntegerBlock(
+        min_value=1,
+        max_value=10,
+        help_text="Step number in the process (1, 2, 3, etc.)"
+    )
+    title = blocks.CharBlock(
+        max_length=100,
+        help_text="Title of this step (e.g., '2028 Authorization Vote', 'Delegate Election')"
+    )
+    date_range = blocks.CharBlock(
+        max_length=50,
+        required=False,
+        help_text="When this step occurs (e.g., 'November 2028', 'Spring 2030')"
+    )
+    description = blocks.RichTextBlock(
+        help_text="Detailed explanation of what happens in this step"
+    )
+    icon = blocks.CharBlock(
+        max_length=50,
+        required=False,
+        default="fas fa-check-circle",
+        help_text="FontAwesome icon for this step"
+    )
+    
+    class Meta:
+        template = "blocks/process_step.html"
+        icon = "list-ol"
+        label = "Process Step"
+
+
+class ProcessStepsBlock(blocks.StructBlock):
+    """Complete ConCon process visualization with timeline."""
+    heading = blocks.CharBlock(
+        max_length=100,
+        default="How the Constitutional Convention Process Works",
+        help_text="Section heading"
+    )
+    intro_text = blocks.RichTextBlock(
+        required=False,
+        help_text="Introduction explaining the overall process"
+    )
+    steps = blocks.ListBlock(
+        ProcessStepBlock(),
+        min_num=3,
+        max_num=8,
+        help_text="Add steps in chronological order"
+    )
+    
+    class Meta:
+        template = "blocks/process_steps_block.html"
+        icon = "list-ol"
+        label = "ConCon Process Steps"
+
+
+class ArticleXVIIBlock(blocks.StructBlock):
+    """Article XVII constitutional explanation."""
+    heading = blocks.CharBlock(
+        max_length=100,
+        default="Article XVII: The People's Constitutional Power",
+        help_text="Section heading"
+    )
+    intro_text = blocks.RichTextBlock(
+        required=False,
+        help_text="Introduction to Article XVII and its significance"
+    )
+    constitutional_text = blocks.RichTextBlock(
+        required=False,
+        help_text="Key excerpts from Article XVII (will use defaults if empty)"
+    )
+    explanation = blocks.RichTextBlock(
+        required=False,
+        help_text="Plain-language explanation of what this means for citizens"
+    )
+    emphasis_quote = blocks.CharBlock(
+        max_length=200,
+        required=False,
+        default="We, the people of Hawaii... reserve the right to control our destiny",
+        help_text="Key quote to emphasize citizen empowerment"
+    )
+    
+    class Meta:
+        template = "blocks/article_xvii_block.html"
+        icon = "doc-full"
+        label = "Article XVII Explanation"
+
+
+class DelegateInfoBlock(blocks.StructBlock):
+    """Information about ConCon delegates."""
+    heading = blocks.CharBlock(
+        max_length=100,
+        default="Constitutional Convention Delegates",
+        help_text="Section heading"
+    )
+    intro_text = blocks.RichTextBlock(
+        required=False,
+        help_text="Introduction to delegates and their role"
+    )
+    selection_process = blocks.RichTextBlock(
+        required=False,
+        help_text="How delegates are selected and elected"
+    )
+    qualifications = blocks.RichTextBlock(
+        required=False,
+        help_text="Who can become a delegate and what they do"
+    )
+    representation = blocks.RichTextBlock(
+        required=False,
+        help_text="How districts and representation work"
+    )
+    historical_examples = blocks.RichTextBlock(
+        required=False,
+        help_text="Examples of notable 1978 delegates"
+    )
+    
+    class Meta:
+        template = "blocks/delegate_info_block.html"
+        icon = "group"
+        label = "Delegate Information"
+
+
+class ComparisonItemBlock(blocks.StructBlock):
+    """Individual comparison point between 1978 and now."""
+    category = blocks.CharBlock(
+        max_length=50,
+        help_text="What's being compared (e.g., 'Population', 'Technology', 'Housing')"
+    )
+    then_value = blocks.CharBlock(
+        max_length=100,
+        help_text="Value or description for 1978"
+    )
+    now_value = blocks.CharBlock(
+        max_length=100,
+        help_text="Value or description for 2025/current"
+    )
+    significance = blocks.TextBlock(
+        required=False,
+        help_text="Why this change matters for a potential ConCon"
+    )
+    
+    class Meta:
+        template = "blocks/comparison_item.html"
+        icon = "arrow-right"
+        label = "Comparison Point"
+
+
+class ComparisonBlock(blocks.StructBlock):
+    """Then vs Now comparison section."""
+    heading = blocks.CharBlock(
+        max_length=100,
+        default="Hawaiʻi Then vs Now: Why ConCon Matters",
+        help_text="Section heading"
+    )
+    intro_text = blocks.RichTextBlock(
+        required=False,
+        help_text="Introduction explaining why this comparison is relevant"
+    )
+    comparisons = blocks.ListBlock(
+        ComparisonItemBlock(),
+        min_num=3,
+        max_num=8,
+        help_text="Add comparison points to show how Hawaii has changed"
+    )
+    conclusion_text = blocks.RichTextBlock(
+        required=False,
+        help_text="Concluding thoughts about what these changes mean"
+    )
+    
+    class Meta:
+        template = "blocks/comparison_block.html"
+        icon = "arrows-alt-h"
+        label = "Then vs Now Comparison"
+
+
+class ConConExplainerPage(Page):
+    """Dedicated page explaining what a Constitutional Convention is."""
+    
+    content = StreamField([
+        ('process_steps', ProcessStepsBlock()),
+        ('article_xvii', ArticleXVIIBlock()),
+        ('delegate_info', DelegateInfoBlock()),
+        ('comparison', ComparisonBlock()),
+        ('faq', FAQBlock()),
+        ('contact', ContactBlock()),
+    ], blank=True, use_json_field=True, help_text="Educational content explaining the Constitutional Convention process")
+    
+    content_panels = Page.content_panels + [
+        FieldPanel('content', heading="Educational Content"),
+    ]
+    
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        
+        # Add breadcrumb navigation
+        context['breadcrumbs'] = [
+            {'title': 'Home', 'url': '/'},
+            {'title': 'What is a ConCon?', 'url': self.url}
+        ]
+        
+        # SEO defaults
+        if not self.search_description:
+            context['meta_description'] = ("Learn what a Constitutional Convention (ConCon) is, how the process works, "
+                                         "and why Hawaiʻi's 2028 ConCon vote matters. Comprehensive guide to Article XVII "
+                                         "and the constitutional revision process.")
+        else:
+            context['meta_description'] = self.search_description
+        
+        return context
+    
+    class Meta:
+        verbose_name = "ConCon Explainer Page"
+        verbose_name_plural = "ConCon Explainer Pages"

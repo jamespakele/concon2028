@@ -1,0 +1,17 @@
+{% load wagtailcore_tags %}
+
+<div class="process-step" data-step="{{ value.step_number }}">
+    <div class="step-icon">
+        <i class="{{ value.icon|default:"fas fa-check-circle" }}"></i>
+        <span class="step-number">{{ value.step_number }}</span>
+    </div>
+    <div class="step-content">
+        <h3 class="step-title">{{ value.title }}</h3>
+        {% if value.date_range %}
+            <div class="step-date">{{ value.date_range }}</div>
+        {% endif %}
+        <div class="step-description">
+            {{ value.description|richtext }}
+        </div>
+    </div>
+</div>

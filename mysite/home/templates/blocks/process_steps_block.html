@@ -1,0 +1,92 @@
+{% load wagtailcore_tags %}
+
+<section class="process-steps-section" id="process-steps">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-heading">
+                {% if value.heading %}{{ value.heading }}{% else %}How the Constitutional Convention Process Works{% endif %}
+            </h2>
+            {% if value.intro_text %}
+                <div class="section-intro">
+                    {{ value.intro_text|richtext }}
+                </div>
+            {% else %}
+                <div class="section-intro">
+                    <p>The Constitutional Convention process is designed to put power directly in the hands of Hawaiʻi's people. Here's how it works from start to finish:</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="process-timeline">
+            {% if value.steps %}
+                {% for step in value.steps %}
+                    {% include "blocks/process_step.html" with value=step %}
+                {% endfor %}
+            {% else %}
+                <!-- Default process steps -->
+                <div class="process-step" data-step="1">
+                    <div class="step-icon">
+                        <i class="fas fa-vote-yea"></i>
+                        <span class="step-number">1</span>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">2028 Authorization Vote</h3>
+                        <div class="step-date">November 7, 2028</div>
+                        <div class="step-description">
+                            <p>Hawaiʻi voters decide whether to call a Constitutional Convention. For a ConCon to be authorized, "Yes" votes must exceed both "No" votes AND blank/invalid votes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-step="2">
+                    <div class="step-icon">
+                        <i class="fas fa-users"></i>
+                        <span class="step-number">2</span>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Delegate Election</h3>
+                        <div class="step-date">Spring 2030</div>
+                        <div class="step-description">
+                            <p>If authorized, citizens elect delegates to represent their communities. Each House district elects one delegate, plus 14 at-large delegates for statewide representation.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-step="3">
+                    <div class="step-icon">
+                        <i class="fas fa-gavel"></i>
+                        <span class="step-number">3</span>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Convention Convenes</h3>
+                        <div class="step-date">Summer 2030</div>
+                        <div class="step-description">
+                            <p>The elected delegates meet to discuss, debate, and potentially propose changes to Hawaiʻi's Constitution. All proceedings are public and transparent.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-step="4">
+                    <div class="step-icon">
+                        <i class="fas fa-check-square"></i>
+                        <span class="step-number">4</span>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Ratification Vote</h3>
+                        <div class="step-date">Fall 2030</div>
+                        <div class="step-description">
+                            <p>Any proposed constitutional changes go back to the voters for final approval. Only changes approved by a majority of voters become part of the Constitution.</p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="process-summary">
+            <div class="summary-card">
+                <h4>Key Point: Voter Control</h4>
+                <p>At every stage, the power remains with Hawaiʻi's voters. You decide whether to call a convention, who represents you as delegates, and whether to approve any proposed changes.</p>
+            </div>
+        </div>
+    </div>
+</section>

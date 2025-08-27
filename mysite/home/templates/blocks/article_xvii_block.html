@@ -1,0 +1,90 @@
+{% load wagtailcore_tags %}
+
+<section class="article-xvii-section" id="article-xvii">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-heading">
+                {% if value.heading %}{{ value.heading }}{% else %}Article XVII: The People's Constitutional Power{% endif %}
+            </h2>
+            {% if value.intro_text %}
+                <div class="section-intro">
+                    {{ value.intro_text|richtext }}
+                </div>
+            {% else %}
+                <div class="section-intro">
+                    <p>Article XVII of Hawaiʻi's Constitution establishes the people's fundamental right to revise their government's founding document. This provision ensures that constitutional power ultimately rests with citizens, not politicians.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="article-content">
+            <div class="constitutional-text">
+                <h3>The Constitutional Foundation</h3>
+                {% if value.constitutional_text %}
+                    {{ value.constitutional_text|richtext }}
+                {% else %}
+                    <blockquote class="constitutional-quote">
+                        <p>"Revision of or amendments to this constitution may be proposed by constitutional convention or by the legislature. A constitutional convention may be called by a two-thirds vote of each house of the legislature or by a majority vote of all the electors in the State at a general election."</p>
+                        <cite>Article XVII, Section 2, Hawaiʻi State Constitution</cite>
+                    </blockquote>
+                {% endif %}
+            </div>
+            
+            <div class="emphasis-quote">
+                <div class="quote-content">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <blockquote>
+                        {% if value.emphasis_quote %}{{ value.emphasis_quote }}{% else %}We, the people of Hawaii... reserve the right to control our destiny{% endif %}
+                    </blockquote>
+                    <cite>Preamble, Hawaiʻi State Constitution</cite>
+                </div>
+            </div>
+            
+            <div class="plain-explanation">
+                <h3>What This Means for You</h3>
+                {% if value.explanation %}
+                    {{ value.explanation|richtext }}
+                {% else %}
+                    <div class="explanation-grid">
+                        <div class="explanation-point">
+                            <div class="point-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4>People's Power</h4>
+                            <p>The Constitution recognizes that ultimate authority belongs to the people of Hawaiʻi, not to government officials.</p>
+                        </div>
+                        
+                        <div class="explanation-point">
+                            <div class="point-icon">
+                                <i class="fas fa-vote-yea"></i>
+                            </div>
+                            <h4>Direct Democracy</h4>
+                            <p>Citizens can call a Constitutional Convention through the ballot box, bypassing the legislature entirely.</p>
+                        </div>
+                        
+                        <div class="explanation-point">
+                            <div class="point-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h4>Constitutional Check</h4>
+                            <p>This process provides a way for citizens to address issues that the legislature may not be willing or able to tackle.</p>
+                        </div>
+                        
+                        <div class="explanation-point">
+                            <div class="point-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Protected Right</h4>
+                            <p>The right to constitutional revision is built into the Constitution itself and cannot be taken away by politicians.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="key-takeaway">
+            <h4>The Bottom Line</h4>
+            <p>Article XVII ensures that Hawaiʻi's Constitution remains a living document that can evolve with the needs and values of its people. The 2028 ConCon vote is your opportunity to exercise this fundamental democratic right.</p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,110 @@
+{% load wagtailcore_tags %}
+
+<section class="delegate-info-section" id="delegate-info">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-heading">
+                {% if value.heading %}{{ value.heading }}{% else %}Constitutional Convention Delegates{% endif %}
+            </h2>
+            {% if value.intro_text %}
+                <div class="section-intro">
+                    {{ value.intro_text|richtext }}
+                </div>
+            {% else %}
+                <div class="section-intro">
+                    <p>If a ConCon is authorized, you'll elect delegates to represent your community's interests. These delegates will be your voice in shaping potential constitutional changes.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="delegate-content">
+            <div class="delegate-info-grid">
+                <div class="info-section">
+                    <h3>How Delegates Are Chosen</h3>
+                    {% if value.selection_process %}
+                        {{ value.selection_process|richtext }}
+                    {% else %}
+                        <ul class="info-list">
+                            <li><strong>District Delegates:</strong> Each State House district elects one delegate (51 total)</li>
+                            <li><strong>At-Large Delegates:</strong> 14 delegates elected statewide for broader representation</li>
+                            <li><strong>Open Elections:</strong> Any qualified citizen can run for delegate</li>
+                            <li><strong>Direct Vote:</strong> Delegates are chosen directly by voters, not appointed by politicians</li>
+                        </ul>
+                    {% endif %}
+                </div>
+                
+                <div class="info-section">
+                    <h3>Who Can Be a Delegate</h3>
+                    {% if value.qualifications %}
+                        {{ value.qualifications|richtext }}
+                    {% else %}
+                        <ul class="info-list">
+                            <li>U.S. citizen and Hawaiʻi resident</li>
+                            <li>At least 18 years old</li>
+                            <li>Registered to vote in Hawaiʻi</li>
+                            <li>No other special qualifications required</li>
+                            <li>Everyday citizens, professionals, community leaders, retirees - anyone can serve</li>
+                        </ul>
+                    {% endif %}
+                </div>
+                
+                <div class="info-section">
+                    <h3>Geographic Representation</h3>
+                    {% if value.representation %}
+                        {{ value.representation|richtext }}
+                    {% else %}
+                        <div class="representation-breakdown">
+                            <div class="rep-item">
+                                <h4>Neighbor Islands</h4>
+                                <p>Each island community gets direct representation through district delegates, ensuring rural and neighbor island voices are heard.</p>
+                            </div>
+                            <div class="rep-item">
+                                <h4>Oʻahu Districts</h4>
+                                <p>Urban, suburban, and rural Oʻahu communities each elect their own delegate to represent local concerns.</p>
+                            </div>
+                            <div class="rep-item">
+                                <h4>Statewide Perspective</h4>
+                                <p>At-large delegates provide statewide perspective and ensure all citizens have additional representation.</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if value.historical_examples %}
+                <div class="historical-examples">
+                    <h3>Notable 1978 Delegates</h3>
+                    {{ value.historical_examples|richtext }}
+                </div>
+            {% else %}
+                <div class="historical-examples">
+                    <h3>1978 Delegate Diversity</h3>
+                    <p>The 1978 Constitutional Convention included delegates from all walks of life:</p>
+                    <div class="delegate-examples">
+                        <div class="example-grid">
+                            <div class="example-item">
+                                <strong>Community Leaders:</strong> Neighborhood board members, union leaders, civic activists
+                            </div>
+                            <div class="example-item">
+                                <strong>Professionals:</strong> Teachers, lawyers, business owners, healthcare workers
+                            </div>
+                            <div class="example-item">
+                                <strong>Diverse Backgrounds:</strong> Different ethnicities, ages, political views, and life experiences
+                            </div>
+                            <div class="example-item">
+                                <strong>Island Representation:</strong> Delegates from every island ensured statewide perspective
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="delegate-summary">
+            <div class="summary-card important">
+                <h4>Your Role in Delegate Selection</h4>
+                <p>You choose who represents you. Look for candidates who understand your community's needs and will listen to your concerns about constitutional issues.</p>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,179 @@
+{% load wagtailcore_tags %}
+
+<section class="comparison-section" id="then-vs-now">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-heading">
+                {% if value.heading %}{{ value.heading }}{% else %}Hawaiʻi Then vs Now: Why ConCon Matters{% endif %}
+            </h2>
+            {% if value.intro_text %}
+                <div class="section-intro">
+                    {{ value.intro_text|richtext }}
+                </div>
+            {% else %}
+                <div class="section-intro">
+                    <p>Hawaiʻi has changed dramatically since the last Constitutional Convention in 1978. Understanding these changes helps explain why a new ConCon might be relevant for addressing today's challenges.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="comparison-content">
+            {% if value.comparisons %}
+                <div class="comparison-grid">
+                    {% for comparison in value.comparisons %}
+                        {% include "blocks/comparison_item.html" with value=comparison %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <!-- Default comparison points -->
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <div class="comparison-header">
+                            <h3 class="comparison-category">Population</h3>
+                        </div>
+                        <div class="comparison-values">
+                            <div class="then-value">
+                                <span class="label">1978</span>
+                                <span class="value">965,000 residents</span>
+                            </div>
+                            <div class="comparison-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="now-value">
+                                <span class="label">2025</span>
+                                <span class="value">1.4 million residents</span>
+                            </div>
+                        </div>
+                        <div class="significance">
+                            <p>A 45% population increase brings new challenges in housing, infrastructure, and representation that the 1978 Constitution may not fully address.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="comparison-header">
+                            <h3 class="comparison-category">Housing Costs</h3>
+                        </div>
+                        <div class="comparison-values">
+                            <div class="then-value">
+                                <span class="label">1978</span>
+                                <span class="value">Median home: $76,000</span>
+                            </div>
+                            <div class="comparison-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="now-value">
+                                <span class="label">2025</span>
+                                <span class="value">Median home: $800,000+</span>
+                            </div>
+                        </div>
+                        <div class="significance">
+                            <p>Adjusted for inflation, housing costs have increased far beyond wage growth, creating an affordability crisis that may require constitutional solutions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="comparison-header">
+                            <h3 class="comparison-category">Technology</h3>
+                        </div>
+                        <div class="comparison-values">
+                            <div class="then-value">
+                                <span class="label">1978</span>
+                                <span class="value">No internet, basic phones</span>
+                            </div>
+                            <div class="comparison-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="now-value">
+                                <span class="label">2025</span>
+                                <span class="value">Digital everything</span>
+                            </div>
+                        </div>
+                        <div class="significance">
+                            <p>Digital privacy, online government services, and cyber security weren't constitutional concerns in 1978 but are critical issues today.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="comparison-header">
+                            <h3 class="comparison-category">Climate Change</h3>
+                        </div>
+                        <div class="comparison-values">
+                            <div class="then-value">
+                                <span class="label">1978</span>
+                                <span class="value">Not widely recognized</span>
+                            </div>
+                            <div class="comparison-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="now-value">
+                                <span class="label">2025</span>
+                                <span class="value">Existential threat</span>
+                            </div>
+                        </div>
+                        <div class="significance">
+                            <p>Sea level rise, extreme weather, and environmental protection require stronger constitutional frameworks for long-term planning.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="comparison-header">
+                            <h3 class="comparison-category">Native Hawaiian Rights</h3>
+                        </div>
+                        <div class="comparison-values">
+                            <div class="then-value">
+                                <span class="label">1978</span>
+                                <span class="value">Groundbreaking progress</span>
+                            </div>
+                            <div class="comparison-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="now-value">
+                                <span class="label">2025</span>
+                                <span class="value">Ongoing needs</span>
+                            </div>
+                        </div>
+                        <div class="significance">
+                            <p>While 1978 established important protections, evolving understanding of sovereignty and self-determination may require constitutional updates.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="comparison-header">
+                            <h3 class="comparison-category">Government Transparency</h3>
+                        </div>
+                        <div class="comparison-values">
+                            <div class="then-value">
+                                <span class="label">1978</span>
+                                <span class="value">Limited access</span>
+                            </div>
+                            <div class="comparison-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="now-value">
+                                <span class="label">2025</span>
+                                <span class="value">Digital age expectations</span>
+                            </div>
+                        </div>
+                        <div class="significance">
+                            <p>Citizens now expect real-time access to government information and decision-making processes through digital platforms.</p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        {% if value.conclusion_text %}
+            <div class="comparison-conclusion">
+                {{ value.conclusion_text|richtext }}
+            </div>
+        {% else %}
+            <div class="comparison-conclusion">
+                <div class="conclusion-card">
+                    <h4>The Constitutional Question</h4>
+                    <p>These changes don't automatically mean we need a new Constitutional Convention. But they do raise important questions: Does our 1978 Constitution adequately address today's challenges? Are there better ways to structure government for the 21st century?</p>
+                    <p><strong>The 2028 vote gives you the power to decide.</strong></p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
