@@ -1,13 +1,13 @@
 {
     "mcpServers": {
         "django-mcp": {
-            "command": "C:\\kanaka-tech\\concon2028\\.venv\\Scripts\\python.exe",
+            "command": ".venv\\Scripts\\python.exe",
             "args": [
-                "C:\\kanaka-tech\\concon2028\\manage.py",
-                "stdio_server"
+                "mysite\\manage.py",
+                ".venv\\lib\\site-packages\\stdio_server"
             ],
             "env": {
-                "DJANGO_SETTINGS_MODULE": "concon2028.settings"
+                "DJANGO_SETTINGS_MODULE": "mysite.settings"
             }
         }
     }
