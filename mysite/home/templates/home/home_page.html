@@ -45,21 +45,56 @@
 </nav>
 
 <!-- StreamField Content -->
-{% for block in page.content %}
-    {{ block }}
-{% endfor %}
+<main id="main-content" role="main" aria-label="Main content">
+    {% for block in page.content %}
+        {{ block }}
+    {% endfor %}
+</main>
 
 <!-- Footer -->
 <footer class="main-footer">
     <div class="container">
         <div class="footer-content">
-            <div class="footer-links">
-                <a href="#about">About</a>
-                <a href="#privacy">Privacy</a>
-                <a href="#contact">Contact</a>
-                <a href="https://hipaonline.org" target="_blank" rel="noopener">HIPA</a>
+            <div class="footer-top">
+                <div class="footer-section">
+                    <h4>Hawaiʻi ConCon 2028</h4>
+                    <p>Nonpartisan educational resource for Hawaiʻi's 2028 Constitutional Convention vote. Learn about the process, history, and implications.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>Learn More</h5>
+                    <div class="footer-links-column">
+                        <a href="#what-is-concon">What is a ConCon?</a>
+                        <a href="#ballot-2028">2028 Ballot Question</a>
+                        <a href="#history">1978 Convention</a>
+                        <a href="#timeline">Timeline</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>Resources</h5>
+                    <div class="footer-links-column">
+                        <a href="#faq">Frequently Asked Questions</a>
+                        <a href="#contact">Get Involved</a>
+                        <a href="https://hipaonline.org" target="_blank" rel="noopener">HIPA Website</a>
+                        <a href="mailto:concon@hipaonline.org">Contact Us</a>
+                    </div>
+                </div>
             </div>
-            <p>&copy; 2025 Hawaii Institute for Public Affairs. Educational content only.</p>
+            
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2025 Hawaii Institute for Public Affairs. Educational content only.</p>
+                    <div class="footer-links">
+                        <a href="#privacy">Privacy Policy</a>
+                        <a href="#terms">Terms of Use</a>
+                        <a href="#disclaimer">Disclaimer</a>
+                    </div>
+                </div>
+                <div class="footer-mission">
+                    <p><strong>Mission:</strong> Promoting informed civic engagement through nonpartisan education about Hawaiʻi's democratic processes.</p>
+                </div>
+            </div>
         </div>
     </div>
 </footer>

@@ -21,7 +21,15 @@
         <meta name="description" content="Learn about Hawaii's 2028 Constitutional Convention vote. Get clear, nonpartisan information about the ConCon process and make an informed decision." />
         {% endif %}
         
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <!-- Preload critical resources -->
+        <link rel="preload" href="{% static 'css/mysite.css' %}" as="style">
+        <link rel="preload" href="{% static 'js/mysite.js' %}" as="script">
+        
+        <!-- DNS prefetch for external resources -->
+        <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+        <link rel="dns-prefetch" href="//hipaonline.org" />
         <meta name="theme-color" content="#3b82f6" />
         <meta name="color-scheme" content="light dark" />
         
