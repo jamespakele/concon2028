@@ -1,108 +1,111 @@
-# Hawai‘i ConCon Informational Platform — FINAL PRD
+# Hawai'i ConCon Informational Platform — REVISED PRD
 
 ## 1. Project Overview
-
-The Hawai‘i ConCon Platform is a modern, visually compelling dashboard and private collaboration space that educates the public about the 2028 Constitutional Convention vote, demystifies related processes, and enables the ConCon working group (C4) to coordinate securely. Built using **Wagtail CMS** (Python/Django), it prioritizes accessibility, clarity, and trust for all users.
+The Hawai'i ConCon Platform is a modern, visually compelling educational website that supports HIPA's (Hawai'i Institute for Public Affairs) mission to inform the public about the 2028 Constitutional Convention vote. The platform serves as the digital hub for HIPA's **Center for Hawai'i's Constitution**, providing clear, accurate, and accessible information about Hawai'i's State Constitution and the ConCon process while enabling internal coordination for HIPA's educational campaign. Built using **Wagtail CMS** (Python/Django), it prioritizes accessibility, constitutional literacy, and nonpartisan civic education.
 
 ***
 
 ## 2. Core Objectives
-
-- **Empower voters** with clear, accurate, and visually engaging information about the State Constitution and the ConCon process
-- **Reduce misinformation** and provide answers in an intuitive public dashboard
-- **Enable internal C4 collaboration** via a secure, private repository and coordination tools
-- **Support future feature expansion** with a customizable, open platform
+- **Promote constitutional literacy** through easy-to-understand resources about Hawai'i's State Constitution
+- **Foster informed public dialogue** about the ConCon process and its historical significance
+- **Support educated decision-making** for the November 7, 2028 ConCon authorization vote
+- **Build long-term civic capacity** by equipping citizens with tools to engage with constitutional processes
+- **Provide nonpartisan, fact-based information** to counter misinformation and fear-based messaging
+- **Enable HIPA team coordination** for their educational campaign efforts
 
 ***
 
 ## 3. Target Audiences
-
-- **General Public** (Dashboard): Voters, community members, anyone needing quick understanding and context on the ConCon process
-- **C4 Committee/ConCon Stakeholders** (Private): Working group members managing research, documentation, and collaboration
+- **General Public** (Primary): Hawai'i voters and residents seeking to understand the ConCon process and make an informed decision in 2028
+- **Civic Organizations & Community Leaders**: Groups interested in constitutional education and civic engagement
+- **HIPA Team & Supporters** (Internal): Staff, board members, and volunteers coordinating the educational campaign
 
 ***
 
 ## 4. Features & Functional Scope
 
-### A. **Public Dashboard (Open/No Login)**
-- **Responsive, mobile-first design:** Fluid on all screen sizes
-- **Visual hero/intro card:** What, why, and timeline highlights for ConCon 2028
-- **Key date/timeline widget:** Interactive or icon-based, showing ballot/voting cycle, key milestones
-- **“What is a ConCon?” card:** Brief, icon-enhanced summary with expandable/“more info” option
-- **FAQ cards:** Prominent, clickable answers to top 3–5 voter questions (including blank vote rule), with flip/expand for details
-- **History/impact highlights:** Carousel or rotating card with punchy facts (e.g., “1978: Hawaiian language official!”)
-- **Did-You-Know facts:** Brief, rotating micro-facts to catch attention
-- **Contact card/form:** Simple modal or card/button (routes to admin)
-- **Colorful, modern look:** Inspired by Hawai‘i (ocean, land, sky, sunshine), big readable text, icons, lots of whitespace
-- **Dark/light mode**
-- **Minimal navigation:** All key info on single page/dashboard; deeper links as needed
-- **Basic analytics integration** (e.g., Google Analytics or similar)
+### A. **Public Educational Dashboard (Open/No Login)**
+- **Hero section**: "2028: Hawai'i's Constitutional Crossroads" with key date (November 7, 2028) and call-to-action for informed participation
+- **ConCon Timeline Widget**: Visual timeline showing 2028 vote → 2030 convention → ratification process, highlighting key dates and milestones
+- **"What is a ConCon?" explainer**: Clear, accessible explanation emphasizing it's a way for "the People of Hawai'i—not politicians—to directly revise and improve Hawai'i's constitution"
+- **Historical Impact showcase**: Interactive cards highlighting achievements of the 1978 ConCon (Hawaiian as official language, privacy rights, environmental protections, OHA creation, Campaign Spending Commission)
+- **"Then vs. Now" comparison**: Visual comparison of Hawai'i in 1978 vs. 2025 (population, technology, housing, voter turnout, etc.)
+- **FAQ section** addressing key voter questions, including:
+  - How the blank vote rule works (Yes votes must exceed both No AND blank votes)
+  - What delegates do and how they're elected
+  - What issues a 2030 ConCon might address (affordability/housing, government accountability, Native Hawaiian issues, etc.)
+- **Constitutional literacy resources**: Downloadable guides, pocket constitutions, educational materials
+- **Event announcements**: HIPA's public ConCon education events, constitution reading groups, panel discussions
+- **Contact/engagement form**: "Get involved" or "Learn more" leading to concon@hipaonline.org
 
-### B. **C4 Private Section (Login Required)**
-- **Secure authentication:** Use default Wagtail/Django Auth
-- **Document repository (“vault”):** Upload/download/organize meeting agendas, notes, strategy docs
-- **Simple meeting notes log:** Chronological or tagged upload area for C4 meeting minutes
-- **User roles:** “Admin” (full access), “Member” (working group, upload/edit), “Read only” (for select stakeholders)
-- **Simple folder/tags for document organization**
-- **No advanced workflow/AI/search until later (MVP = upload, download, view, basic organize only)**
+### B. **HIPA Team Coordination Area (Login Required)**
+- **Campaign resource library**: Upload/organize educational materials, presentations, talking points
+- **Event planning tools**: Coordinate constitution reading groups, panel discussions, community presentations
+- **Outreach tracking**: Manage community engagement, media contacts, partnership development
+- **Document repository**: Store research, briefing documents, internal strategy materials
+- **Team communication**: Simple messaging/updates system for coordinating educational efforts
+- **Public engagement analytics**: Track website usage, resource downloads, event attendance
 
 ***
 
 ## 5. Technical Stack & Architecture
-
-- **Platform:** Wagtail CMS (Python/Django stack)
-    - Hosted on Heroku, DigitalOcean, or similar cloud with SSL (HTTPS)
-- **Frontend:** Wagtail StreamField/cards for modular dashboard layout; Tailwind CSS or Bootstrap for styling
-- **Backend:** Django/PostgreSQL (cloud-managed)
-- **Email/contact:** SMTP or transactional email plugin for contact form routing
-- **Security:** HTTPS, session timeouts, Django admin hardening, automatic backups
-
-***
-
-## 6. Content & Design Guidelines
-
-- **Voice:** Nonpartisan, empowering, clear, easy for non-experts
-- **Visuals:** Use icons, local imagery/colors, minimal text per section, micro-animations for engagement
-- **Navigation:** One-page dashboard (anchors/cards), with links to deeper “About”, FAQ, history pages as necessary
-- **Accessibility:** WCAG 2.1 level AA or higher, adjustable contrast, ARIA roles for key widgets
+- **Platform**: Wagtail CMS (Python/Django stack)
+- **Hosting**: Cloud hosting with SSL (HTTPS) - Heroku, DigitalOcean, or similar
+- **Frontend**: Wagtail StreamField for modular content; responsive design with Hawai'i-inspired visual elements (ocean, land, sky colors)
+- **Backend**: Django/PostgreSQL
+- **Email integration**: For contact forms and event notifications
+- **Analytics**: Google Analytics or similar for tracking public engagement
+- **Security**: HTTPS, secure authentication, regular backups
 
 ***
 
-## 7. Out of Scope for MVP/Launch
+## 6. Content Strategy & Design Guidelines
+- **Voice**: Nonpartisan, educational, empowering - "We believe the people of Hawai'i deserve clear, accurate, and accessible information"
+- **Key messaging**: 
+  - 2028 marks 50 years since the last ConCon
+  - This is about civic empowerment, not partisan politics
+  - Historical context of 1978 achievements
+  - Emphasis on informed decision-making
+- **Visual design**: Modern, clean interface inspired by Hawai'i (ocean blues, earth tones, sunny accents)
+- **Educational approach**: Constitutional literacy focus, breaking down complex processes into accessible language
+- **Historical emphasis**: Highlight the transformative impact of the 1978 ConCon
 
-- No multilingual support (English only at launch)
-- No community forums/user-generated public comments
-- No AI search, case law tools, or complex internal workflows until v2+
-- No delegate tracking, amendment simulators, or live collaboration (for now)
+***
+
+## 7. Key Content Areas Based on HIPA Materials
+- **The Preamble**: "We, the people of Hawaii... reserve the right to control our destiny"
+- **ConCon Process Explanation**: Step-by-step breakdown of 2028 vote → 2030 convention → ratification
+- **1978 ConCon Legacy**: Privacy rights, environmental protections, Hawaiian language recognition, OHA creation
+- **Current Context**: How Hawai'i has changed since 1978 (demographics, technology, challenges)
+- **Potential 2030 Issues**: Housing/affordability, government accountability, citizen empowerment, Native Hawaiian issues
+- **Voter Education**: How the voting process works, importance of avoiding blank votes
 
 ***
 
 ## 8. Success Metrics
-
-- **Public:** 1,000+ visits and positive feedback before election; users report increased understanding
-- **Internal:** 3+ C4 members using private section; documents centrally managed with minimal admin support
-- **Performance:** Site loads <3s, >99% uptime during election season
-- **Accessibility and satisfaction:** Positive responses in periodic surveys
+- **Public Education**: Demonstrate increased constitutional literacy and awareness of ConCon process
+- **Engagement**: Track website visits, resource downloads, event participation
+- **Information Quality**: Positive feedback on clarity and usefulness of materials
+- **Decision Support**: Help voters feel prepared to make an informed choice in 2028
+- **Campaign Coordination**: Effective internal coordination of HIPA's educational efforts
 
 ***
 
 ## 9. Implementation Roadmap
-
-1. **Kickoff:** Confirm stakeholder buy-in, gather design inspiration, assign roles
-2. **Design phase:** Rapid prototype in Figma or directly in Wagtail; test card/widget layout and visual style
-3. **MVP Build:** Deploy Wagtail, implement dashboard, add authentication, setup document vault
-4. **Populate content:** Write/curate all core dashboard micro-content, cards, FAQs, and upload C4 docs
-5. **Testing:** Public and private (C4) user testing for ease, accuracy, visual appeal, and access
-6. **Launch:** Go live, collect feedback, plan v2 and post-election expansion
-
-***
-
-## 10. Key Decision Confirmation
-
-- **Platform:** Wagtail CMS for both public and private sections for modularity, security, and customization
-- **Dashboard, not blog:** Informational one-page dashboard with non-blog-centric navigation and experience
-- **Expand later as needed:** Foundation allows easy future add-ons; keep launch focused/small
+1. **Foundation Phase**: Set up Wagtail platform, design educational content structure
+2. **Content Development**: Create constitutional literacy resources, ConCon explainers, historical materials
+3. **Design & User Experience**: Implement Hawai'i-inspired visual design, ensure accessibility
+4. **Internal Tools**: Build HIPA team coordination features, resource management
+5. **Public Launch**: Go live with educational platform, begin community outreach
+6. **Campaign Support**: Ongoing content updates, event promotion, resource expansion leading up to 2028
 
 ***
 
-**This PRD summarizes all prior discussion, feature choices, and MVP clarifications. Your launch will be modern, concise, visually rich, easily navigable, and ready to scale for deeper civic engagement post-electoral cycle.**
+## 10. Alignment with HIPA's Mission
+This platform directly supports HIPA's four goals for the Center for Hawai'i's Constitution:
+- **Constitutional Literacy**: Through educational resources and clear explanations
+- **Public Dialogue**: By providing factual foundation for informed community discussions  
+- **Informed Decision-Making**: With comprehensive, nonpartisan information for the 2028 vote
+- **Civic Capacity Building**: Through long-term educational resources and engagement tools
+
+**The platform serves as the digital foundation for HIPA's nonpartisan educational mission, helping Hawai'i's people exercise their right to "control our destiny" through informed civic participation.**
