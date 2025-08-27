@@ -1,0 +1,13 @@
+{% load wagtailcore_tags %}
+
+<div class="faq-item">
+    <button class="faq-question" type="button" role="tab" aria-expanded="false" aria-controls="faq-answer-{{ forloop.counter }}" id="faq-question-{{ forloop.counter }}">
+        {{ value.question }}
+        <i class="faq-toggle fas fa-plus" aria-hidden="true"></i>
+    </button>
+    <div class="faq-answer collapse" role="tabpanel" id="faq-answer-{{ forloop.counter }}" aria-labelledby="faq-question-{{ forloop.counter }}">
+        <div class="faq-answer-content">
+            {{ value.answer|richtext }}
+        </div>
+    </div>
+</div>

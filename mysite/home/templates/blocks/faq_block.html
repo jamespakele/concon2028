@@ -1,0 +1,48 @@
+<section id="faq" class="faq-section">
+    <div class="container">
+        <h2 class="section-heading">{{ value.heading|default:"Frequently Asked Questions" }}</h2>
+        <div class="faq-intro">
+            <p>Get answers to common questions about Hawaiʻi's Constitutional Convention process, voting procedures, and what it means for our state's future.</p>
+        </div>
+        <div class="faq-accordion" role="tablist" aria-label="Frequently asked questions about ConCon">
+            {% for faq in value.faq_items %}
+                {% include "blocks/faq_item.html" with value=faq forloop=forloop %}
+            {% empty %}
+                <!-- Default FAQ items if none are provided -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button" role="tab" aria-expanded="false">
+                        How does the blank vote rule work for the ConCon question?
+                        <i class="faq-toggle fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer collapse" role="tabpanel">
+                        <div class="faq-answer-content">
+                            <p>For the ConCon ballot question to pass, YES votes must exceed both NO votes AND blank votes combined. This means if you don't vote on the ConCon question, your blank vote effectively counts as a NO vote.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" type="button" role="tab" aria-expanded="false">
+                        What would delegates do at a Constitutional Convention?
+                        <i class="faq-toggle fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer collapse" role="tabpanel">
+                        <div class="faq-answer-content">
+                            <p>Delegates would review Hawaiʻi's constitution and propose amendments or revisions. Any changes must be approved by voters in a separate ratification election. Delegates are elected by district, not appointed by politicians.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" type="button" role="tab" aria-expanded="false">
+                        What issues might a 2030 ConCon address?
+                        <i class="faq-toggle fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer collapse" role="tabpanel">
+                        <div class="faq-answer-content">
+                            <p>Potential topics include housing affordability, government accountability, climate change adaptation, Native Hawaiian issues, and modernizing government structure. The specific agenda would be determined by elected delegates.</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

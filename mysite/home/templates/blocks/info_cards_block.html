@@ -1,0 +1,16 @@
+<section id="key-info" class="info-cards-section">
+    <div class="container">
+        {% if value.heading %}
+            <h2 class="section-heading">{{ value.heading }}</h2>
+        {% else %}
+            <h2 class="section-heading">Key Information</h2>
+        {% endif %}
+        <div class="info-cards-grid">
+            {% for card in value.cards %}
+                <div class="info-card-wrapper">
+                    {% include "blocks/info_card.html" with value=card forloop=forloop %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

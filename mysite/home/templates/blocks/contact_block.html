@@ -1,0 +1,26 @@
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="contact-content">
+            <h2 class="section-heading">{{ value.heading|default:"Get Involved" }}</h2>
+            <p class="contact-description">
+                {{ value.description|default:"Join HIPA's educational mission to promote constitutional literacy and informed civic participation. Contact us to learn more about ConCon educational events and resources." }}
+            </p>
+            <div class="contact-info">
+                <div class="contact-email">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <a href="mailto:{{ value.email|default:'concon@hipaonline.org' }}" aria-label="Send email to {{ value.email|default:'concon@hipaonline.org' }}">
+                        {{ value.email|default:"concon@hipaonline.org" }}
+                    </a>
+                </div>
+                <div class="contact-cta">
+                    <a href="https://hipaonline.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Visit HIPA website (opens in new window)">
+                        Learn About HIPA
+                    </a>
+                </div>
+            </div>
+            <div class="contact-mission">
+                <p><strong>Hawaii Institute for Public Affairs (HIPA)</strong> is a nonpartisan organization dedicated to promoting constitutional literacy and informed civic engagement in Hawaiʻi.</p>
+            </div>
+        </div>
+    </div>
+</section>

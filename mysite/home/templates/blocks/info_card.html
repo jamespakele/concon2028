@@ -1,0 +1,38 @@
+<div class="info-card" {% if forloop.counter == 1 %}id="ballot-2028"{% elif forloop.counter == 2 %}id="what-is-concon"{% elif forloop.counter == 3 %}id="history"{% elif forloop.counter == 4 %}id="timeline"{% endif %}>
+    <div class="info-card-icon">
+        <i class="{{ value.icon|default:'fas fa-info-circle' }}"></i>
+    </div>
+    <div class="info-card-content">
+        <h3 class="info-card-title">
+            {% if forloop.counter == 1 and not value.title %}
+                2028 Decision
+            {% elif forloop.counter == 2 and not value.title %}
+                What is a ConCon?
+            {% elif forloop.counter == 3 and not value.title %}
+                Historical Impact
+            {% elif forloop.counter == 4 and not value.title %}
+                Timeline
+            {% else %}
+                {{ value.title }}
+            {% endif %}
+        </h3>
+        <p class="info-card-description">
+            {% if forloop.counter == 1 and not value.description %}
+                On November 7, 2028, Hawaiʻi voters will decide whether to call a Constitutional Convention. Learn about the ballot question and how your vote counts.
+            {% elif forloop.counter == 2 and not value.description %}
+                A Constitutional Convention empowers "the People of Hawaiʻi—not politicians—to directly revise and improve Hawaiʻi's constitution."
+            {% elif forloop.counter == 3 and not value.description %}
+                The 1978 ConCon brought transformative changes: Hawaiian as official language, privacy rights, environmental protections, and the Office of Hawaiian Affairs.
+            {% elif forloop.counter == 4 and not value.description %}
+                If approved, the 2030 convention process includes delegate elections, constitutional deliberations, and final ratification by voters.
+            {% else %}
+                {{ value.description }}
+            {% endif %}
+        </p>
+        {% if value.link_text and value.link_url %}
+            <a href="{{ value.link_url }}" class="info-card-link" aria-label="{{ value.link_text }} for {{ value.title }}">{{ value.link_text }}</a>
+        {% else %}
+            <a href="#faq" class="info-card-link" aria-label="Learn more about {% if forloop.counter == 1 %}the 2028 ballot{% elif forloop.counter == 2 %}Constitutional Conventions{% elif forloop.counter == 3 %}1978 ConCon history{% elif forloop.counter == 4 %}the ConCon timeline{% endif %}">Learn More</a>
+        {% endif %}
+    </div>
+</div>

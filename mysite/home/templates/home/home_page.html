@@ -1,21 +1,72 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static wagtailcore_tags %}
 
 {% block body_class %}template-homepage{% endblock %}
 
-{% block extra_css %}
-
-{% comment %}
-Delete the line below if you're just getting started and want to remove the welcome screen!
-{% endcomment %}
-<link rel="stylesheet" href="{% static 'css/welcome_page.css' %}">
-{% endblock extra_css %}
-
 {% block content %}
 
-{% comment %}
-Delete the line below if you're just getting started and want to remove the welcome screen!
-{% endcomment %}
-{% include 'home/welcome_page.html' %}
+<!-- Navigation -->
+<nav class="main-nav">
+    <div class="container">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">Hawaiʻi ConCon 2028</a>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-links">
+                <li><a href="#what-is-concon">What is a ConCon?</a></li>
+                <li><a href="#ballot-2028">2028 Ballot</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#history">1978 Highlights</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Get Involved</a></li>
+            </ul>
+            
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" aria-label="Switch theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            
+            <!-- Mobile Navigation Toggle -->
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-nav-menu">
+            <a href="#what-is-concon">What is a ConCon?</a>
+            <a href="#ballot-2028">2028 Ballot</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#history">1978 Highlights</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Get Involved</a>
+        </div>
+    </div>
+</nav>
+
+<!-- StreamField Content -->
+{% for block in page.content %}
+    {{ block }}
+{% endfor %}
+
+<!-- Footer -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#contact">Contact</a>
+                <a href="https://hipaonline.org" target="_blank" rel="noopener">HIPA</a>
+            </div>
+            <p>&copy; 2025 Hawaii Institute for Public Affairs. Educational content only.</p>
+        </div>
+    </div>
+</footer>
 
 {% endblock content %}
+
+{% block extra_js %}
+<!-- Font Awesome for icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+{% endblock extra_js %}
